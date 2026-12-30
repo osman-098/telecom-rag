@@ -15,12 +15,16 @@ from langchain_core.runnables import RunnableLambda
 
 from remote_embeddings import RemoteEmbeddings
 
-CHROMA_HOST = os.getenv("CHROMA_HOST", "localhost")
-CHROMA_PORT = int(os.getenv("CHROMA_PORT", "8000"))
+CHROMA_HOST = os.environ["CHROMA_HOST"].strip()
+CHROMA_PORT = int(os.getenv("CHROMA_PORT", "443"))
 
 
 def _chroma_client() -> chromadb.HttpClient:
-    return chromadb.HttpClient(host=CHROMA_HOST, port=CHROMA_PORT)
+    return chromadb.HttpClient(
+        host=CHROMA_HOST, 
+        port=CHROMA_PORT,
+        ssl=True
+    )
 
 
 def build_retriever(
