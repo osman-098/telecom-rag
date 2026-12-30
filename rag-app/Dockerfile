@@ -4,7 +4,7 @@ copy --from=ghcr.io/astral-sh/uv:0.6.14 /uv /usr/local/bin/uv
 
 workdir /app
 
-env UV_LINC_MODE=copy \
+env UV_LINK_MODE=copy \
 PYTHONUNBUFFERED=1 \
 PATH="/app/.venv/bin:$PATH"
 

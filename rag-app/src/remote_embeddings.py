@@ -23,7 +23,7 @@ class RemoteEmbeddings(Embeddings):
             resp = httpx.post(
                 f"{self.url}/embed",
                 json={"texts": texts[i : i + self.batch_size]},
-                timeout=60,
+                timeout=120,
             )
             resp.raise_for_status()
             vectors.extend(resp.json()["embeddings"])

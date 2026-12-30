@@ -6,15 +6,5 @@ requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.115",
     "uvicorn>=0.30",
-    "sentence-transformers>=3.0",
-    "torch>=2.4",
+    "fastembed>=0.4",
 ]
-
-# Use the CPU-only build of PyTorch: ~200 MB instead of ~2.5 GB of CUDA libraries.
-[tool.uv.sources]
-torch = [{ index = "pytorch-cpu" }]
-
-[[tool.uv.index]]
-name = "pytorch-cpu"
-url = "https://download.pytorch.org/whl/cpu"
-explicit = true
