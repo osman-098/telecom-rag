@@ -12,8 +12,8 @@ from langchain_core.documents import Document
 
 from src.remote_embeddings import RemoteEmbeddings
 
-CHROMA_HOST = os.getenv("CHROMA_HOST", "localhost")
-CHROMA_PORT = int(os.getenv("CHROMA_PORT", "8000"))
+CHROMA_HOST = os.environ["CHROMA_HOST"].strip()
+CHROMA_PORT = int(os.getenv("CHROMA_PORT", "443"))
 COLLECTION  = "tickets"
 DB_PATH     = os.path.join("data", "tickets.db")
 
@@ -51,7 +51,11 @@ def main():
     print(f"  {len(docs)} resolved tickets loaded.")
 
     print(f"Connecting to ChromaDB at {CHROMA_HOST}:{CHROMA_PORT}...")
-    client = chromadb.HttpClient(host=CHROMA_HOST, port=CHROMA_PORT)
+    client = chromadb.HttpClient(
+        host=CHROMA_HOST,
+        port=CHROMA_PORT,
+        ssl=True
+        )
     embeddings = RemoteEmbeddings()
 
     print(f"Embedding and storing in collection '{COLLECTION}'...")
@@ -60,6 +64,7 @@ def main():
         embedding=embeddings,
         collection_name=COLLECTION,
         client=client,
+        
     )
     print(f"  Done. {vectorstore._collection.count()} vectors stored.")
 

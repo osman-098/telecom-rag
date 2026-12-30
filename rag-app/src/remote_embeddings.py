@@ -9,7 +9,7 @@ import os
 import httpx
 from langchain_core.embeddings import Embeddings
 
-EMBEDDING_URL = os.getenv("EMBEDDING_URL", "http://localhost:8001")
+EMBEDDING_URL = os.getenv("EMBEDDING_URL","https://telecom-rag-oe9j.onrender.com")
 
 
 class RemoteEmbeddings(Embeddings):
